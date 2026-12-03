@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lschedaemon"
+dynamic = ["version"]
+description = "A Slurm-style local resource scheduler for AI agents sharing one machine (proof of concept; Ollama adapter)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Michael A Hultquist"}]
+requires-python = ">=3.10"
+dependencies = []          # standard library only; `pip install tomli` on Python 3.10 if you use --config
+
+[project.scripts]
+lschedaemon = "lsched.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "lsched.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["lsched*"]

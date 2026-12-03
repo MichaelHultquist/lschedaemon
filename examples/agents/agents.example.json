@@ -1,0 +1,11 @@
+{
+  "base_url": "http://127.0.0.1:11435",
+  "num_ctx": 4096,
+  "duration_s": 600,
+  "agents": [
+    {"name": "chat",       "kind": "chat",   "class": "interactive", "model": "qwen2.5:14b",   "every_s": 40, "num_predict": 120, "start_delay": 20},
+    {"name": "router",     "kind": "router", "class": "service",     "model": "llama3.2:1b",   "every_s": 20, "num_predict": 8},
+    {"name": "summarizer", "kind": "batch",  "class": "background",  "model": "mistral-nemo",  "num_predict": 300},
+    {"name": "tagger",     "kind": "batch",  "class": "background",  "model": "qwen2.5:7b",    "num_predict": 200}
+  ]
+}

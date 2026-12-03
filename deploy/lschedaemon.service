@@ -1,0 +1,18 @@
+# systemd user unit: ~/.config/systemd/user/lschedaemon.service   then:  systemctl --user enable --now lschedaemon
+# WSL2 needs systemd enabled (/etc/wsl.conf: [boot] systemd=true). Adjust the paths and flags below to your setup.
+# Flags rather than --config so it also works on Python 3.10 (--config needs 3.11+).
+[Unit]
+Description=lschedaemon local resource scheduler
+After=network.target
+
+[Service]
+Environment=PYTHONPATH=%h/lsched-poc
+ExecStart=/usr/bin/python3 -m lsched --home %h/.lsched run --ollama --proxy-port 11435 --proxy-class service --proxy-hold 90 --min-run-s 20 --protect-after 3 --audit-keep-days 30
+# a stop first drains: new requests get 503, the daemon exits 0 once current work has finished
+ExecStop=/usr/bin/python3 -m lsched --home %h/.lsched drain
+TimeoutStopSec=300
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,23 @@
+# lschedaemon run --config deploy/lsched.toml     (flags on the command line override these values; needs Python 3.11+)
+[run]
+ollama = "auto"            # or "http://host:11434"
+proxy_port = 11435         # agents use http://127.0.0.1:11435 as their Ollama base URL
+proxy_class = "service"    # class of requests that carry no X-Lsched-Class header
+proxy_protect_interactive = false  # true: new background requests wait while an interactive one is being answered (up to proxy_max_wait)
+proxy_hold = 5.0           # s: an idle model a higher class just used is not evicted for a lower-class request
+# min_run_s = 20           # anti-thrash: a job is not preempted until it has run this long in its attempt
+# protect_after = 3        # a job pushed aside this many times is no longer a victim
+# watch_external_vram = true   # opt-in, not validated on real hardware
+# model_ttl = 300
+
+# v17.3 start-up preload: only worth it for models that can stay resident beside the batch model (see README "Which setup").
+# Big model first. num_ctx must equal what your agents send, or Ollama reloads the model anyway.
+# preload = ["qwen2.5:7b", "llama3.2:1b"]
+# preload_num_ctx = 4096
+# preload_refresh_s = 60     # re-assert keep_alive on preloaded models; reload one that was lost (0 = off)
+# min_run_s = 20
+# protect_after = 3
+
+[classes]                  # client name (substring of X-Lsched-Client or User-Agent) -> class, for agents you cannot change
+"open-webui" = "interactive"
+"langchain" = "background"

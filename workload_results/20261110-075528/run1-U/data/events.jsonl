@@ -1,0 +1,130 @@
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "start", "ts": 1794318928.9767618, "arrive_ts": 1794318928.912, "resume_from": 0, "attempt": 1}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "start", "ts": 1794318928.9961421, "arrive_ts": 1794318928.914, "resume_from": 0, "attempt": 1}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "first_token", "ts": 1794318929.4295712, "item": 0}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318929.4395316, "item": 0}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318929.6525307, "item": 0, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318929.6846151, "item": 1}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318929.8976212, "item": 1, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318929.9295616, "item": 2}
+{"label": "router-0", "role": "router", "model": "tiny:1b", "event": "start", "ts": 1794318929.9725664, "arrive_ts": 1794318929.915, "resume_from": 0, "attempt": 1}
+{"label": "router-0", "role": "router", "model": "tiny:1b", "event": "first_token", "ts": 1794318929.9915726, "item": 0}
+{"label": "router-0", "role": "router", "model": "tiny:1b", "event": "item_done", "ts": 1794318930.0125794, "item": 0, "eval_count": 3, "eval_ns": 30000000}
+{"label": "router-0", "role": "router", "model": "tiny:1b", "event": "first_token", "ts": 1794318930.0250657, "item": 1}
+{"label": "router-0", "role": "router", "model": "tiny:1b", "event": "item_done", "ts": 1794318930.0456636, "item": 1, "eval_count": 3, "eval_ns": 30000000}
+{"label": "router-0", "role": "router", "model": "tiny:1b", "event": "done", "ts": 1794318930.0463276}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318930.1429174, "item": 2, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318930.1753213, "item": 3}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318930.388772, "item": 3, "eval_count": 8, "eval_ns": 240000000}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "item_done", "ts": 1794318930.3952646, "item": 0, "eval_count": 25, "eval_ns": 1000000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318930.4222329, "item": 4}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "first_token", "ts": 1794318930.437656, "item": 1}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318930.6352773, "item": 4, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318930.6679537, "item": 5}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318930.8813066, "item": 5, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318930.913244, "item": 6}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318931.1266527, "item": 6, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318931.1591885, "item": 7}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318931.372113, "item": 7, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318931.4050293, "item": 8}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "item_done", "ts": 1794318931.4053664, "item": 1, "eval_count": 25, "eval_ns": 1000000000}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "first_token", "ts": 1794318931.4479961, "item": 2}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318931.6180105, "item": 8, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318931.6504724, "item": 9}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318931.8647532, "item": 9, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318931.8970742, "item": 10}
+{"label": "chat-0", "role": "chat", "model": "qwen:14b", "event": "start", "ts": 1794318931.9775765, "arrive_ts": 1794318931.918, "resume_from": 0, "attempt": 1}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318932.1110516, "item": 10, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318932.1442356, "item": 11}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318932.357504, "item": 11, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318932.3896306, "item": 12}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "item_done", "ts": 1794318932.4178681, "item": 2, "eval_count": 25, "eval_ns": 1000000000}
+{"label": "chat-0", "role": "chat", "model": "qwen:14b", "event": "first_token", "ts": 1794318932.4317029, "item": 0}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318932.6027546, "item": 12, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318932.6356313, "item": 13}
+{"label": "chat-0", "role": "chat", "model": "qwen:14b", "event": "item_done", "ts": 1794318932.7951689, "item": 0, "eval_count": 10, "eval_ns": 400000000}
+{"label": "chat-0", "role": "chat", "model": "qwen:14b", "event": "done", "ts": 1794318932.7959416}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318932.8489923, "item": 13, "eval_count": 8, "eval_ns": 240000000}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "first_token", "ts": 1794318932.8612056, "item": 3}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318933.282309, "item": 14}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318933.495169, "item": 14, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318933.5273964, "item": 15}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318933.7405348, "item": 15, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318933.7729537, "item": 16}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "item_done", "ts": 1794318933.830632, "item": 3, "eval_count": 25, "eval_ns": 1000000000}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "first_token", "ts": 1794318933.8734708, "item": 4}
+{"label": "router-1", "role": "router", "model": "tiny:1b", "event": "start", "ts": 1794318933.9782193, "arrive_ts": 1794318933.922, "resume_from": 0, "attempt": 1}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318933.9859145, "item": 16, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318934.018487, "item": 17}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318934.2310503, "item": 17, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318934.2630053, "item": 18}
+{"label": "router-1", "role": "router", "model": "tiny:1b", "event": "first_token", "ts": 1794318934.3974211, "item": 2}
+{"label": "router-1", "role": "router", "model": "tiny:1b", "event": "item_done", "ts": 1794318934.4182646, "item": 2, "eval_count": 3, "eval_ns": 30000000}
+{"label": "router-1", "role": "router", "model": "tiny:1b", "event": "first_token", "ts": 1794318934.430316, "item": 3}
+{"label": "router-1", "role": "router", "model": "tiny:1b", "event": "item_done", "ts": 1794318934.4510539, "item": 3, "eval_count": 3, "eval_ns": 30000000}
+{"label": "router-1", "role": "router", "model": "tiny:1b", "event": "done", "ts": 1794318934.4518938}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318934.4759493, "item": 18, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318934.5082946, "item": 19}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318934.7219317, "item": 19, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318934.7542255, "item": 20}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "item_done", "ts": 1794318934.8404593, "item": 4, "eval_count": 25, "eval_ns": 1000000000}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "first_token", "ts": 1794318934.8831065, "item": 5}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318934.9681268, "item": 20, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318935.00042, "item": 21}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318935.2135298, "item": 21, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318935.2459154, "item": 22}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318935.459371, "item": 22, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318935.4914725, "item": 23}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318935.704723, "item": 23, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318935.7371626, "item": 24}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "item_done", "ts": 1794318935.851228, "item": 5, "eval_count": 25, "eval_ns": 1000000000}
+{"label": "summarizer", "role": "summarizer", "model": "nemo:12b", "event": "done", "ts": 1794318935.8526795}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318935.9506137, "item": 24, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318935.98286, "item": 25}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "start", "ts": 1794318936.1770904, "arrive_ts": 1794318936.125, "resume_from": 0, "attempt": 1}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318936.196169, "item": 25, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318936.2283573, "item": 26}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318936.442007, "item": 26, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318936.4745696, "item": 27}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "first_token", "ts": 1794318936.626226, "item": 0}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318936.6880848, "item": 27, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318936.7206829, "item": 28}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318936.933787, "item": 28, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "first_token", "ts": 1794318936.9654763, "item": 29}
+{"label": "chat-1", "role": "chat", "model": "qwen:14b", "event": "start", "ts": 1794318936.9953856, "arrive_ts": 1794318936.927, "resume_from": 0, "attempt": 1}
+{"label": "chat-1", "role": "chat", "model": "qwen:14b", "event": "first_token", "ts": 1794318937.0474195, "item": 1}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "item_done", "ts": 1794318937.070337, "item": 0, "eval_count": 12, "eval_ns": 480000000}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "first_token", "ts": 1794318937.1136057, "item": 1}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "item_done", "ts": 1794318937.1789262, "item": 29, "eval_count": 8, "eval_ns": 240000000}
+{"label": "tagger", "role": "tagger", "model": "mid:7b", "event": "done", "ts": 1794318937.1802022}
+{"label": "chat-1", "role": "chat", "model": "qwen:14b", "event": "item_done", "ts": 1794318937.4104722, "item": 1, "eval_count": 10, "eval_ns": 400000000}
+{"label": "chat-1", "role": "chat", "model": "qwen:14b", "event": "done", "ts": 1794318937.4112236}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "item_done", "ts": 1794318937.56011, "item": 1, "eval_count": 12, "eval_ns": 480000000}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "first_token", "ts": 1794318937.6023698, "item": 2}
+{"label": "router-2", "role": "router", "model": "tiny:1b", "event": "start", "ts": 1794318937.98269, "arrive_ts": 1794318937.929, "resume_from": 0, "attempt": 1}
+{"label": "router-2", "role": "router", "model": "tiny:1b", "event": "first_token", "ts": 1794318938.0019126, "item": 4}
+{"label": "router-2", "role": "router", "model": "tiny:1b", "event": "item_done", "ts": 1794318938.0227184, "item": 4, "eval_count": 3, "eval_ns": 30000000}
+{"label": "router-2", "role": "router", "model": "tiny:1b", "event": "first_token", "ts": 1794318938.035032, "item": 5}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "item_done", "ts": 1794318938.0468206, "item": 2, "eval_count": 12, "eval_ns": 480000000}
+{"label": "router-2", "role": "router", "model": "tiny:1b", "event": "item_done", "ts": 1794318938.0556262, "item": 5, "eval_count": 3, "eval_ns": 30000000}
+{"label": "router-2", "role": "router", "model": "tiny:1b", "event": "done", "ts": 1794318938.056416}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "first_token", "ts": 1794318938.088984, "item": 3}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "item_done", "ts": 1794318938.5340528, "item": 3, "eval_count": 12, "eval_ns": 480000000}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "first_token", "ts": 1794318938.5763388, "item": 4}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "item_done", "ts": 1794318939.0214174, "item": 4, "eval_count": 12, "eval_ns": 480000000}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "first_token", "ts": 1794318939.0646071, "item": 5}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "item_done", "ts": 1794318939.5097556, "item": 5, "eval_count": 12, "eval_ns": 480000000}
+{"label": "reviewer", "role": "reviewer", "model": "qwen:14b", "event": "done", "ts": 1794318939.5104804}
+{"label": "chat-2", "role": "chat", "model": "qwen:14b", "event": "start", "ts": 1794318941.985033, "arrive_ts": 1794318941.934, "resume_from": 0, "attempt": 1}
+{"label": "router-3", "role": "router", "model": "tiny:1b", "event": "start", "ts": 1794318941.9869883, "arrive_ts": 1794318941.935, "resume_from": 0, "attempt": 1}
+{"label": "router-3", "role": "router", "model": "tiny:1b", "event": "first_token", "ts": 1794318942.0047183, "item": 6}
+{"label": "router-3", "role": "router", "model": "tiny:1b", "event": "item_done", "ts": 1794318942.0257475, "item": 6, "eval_count": 3, "eval_ns": 30000000}
+{"label": "chat-2", "role": "chat", "model": "qwen:14b", "event": "first_token", "ts": 1794318942.03306, "item": 2}
+{"label": "router-3", "role": "router", "model": "tiny:1b", "event": "first_token", "ts": 1794318942.0386314, "item": 7}
+{"label": "router-3", "role": "router", "model": "tiny:1b", "event": "item_done", "ts": 1794318942.0593772, "item": 7, "eval_count": 3, "eval_ns": 30000000}
+{"label": "router-3", "role": "router", "model": "tiny:1b", "event": "done", "ts": 1794318942.0603607}
+{"label": "chat-2", "role": "chat", "model": "qwen:14b", "event": "item_done", "ts": 1794318942.396625, "item": 2, "eval_count": 10, "eval_ns": 400000000}
+{"label": "chat-2", "role": "chat", "model": "qwen:14b", "event": "done", "ts": 1794318942.3973136}
+{"label": "chat-3", "role": "chat", "model": "qwen:14b", "event": "start", "ts": 1794318946.998128, "arrive_ts": 1794318946.942, "resume_from": 0, "attempt": 1}
+{"label": "chat-3", "role": "chat", "model": "qwen:14b", "event": "first_token", "ts": 1794318947.0477629, "item": 3}
+{"label": "chat-3", "role": "chat", "model": "qwen:14b", "event": "item_done", "ts": 1794318947.4113083, "item": 3, "eval_count": 10, "eval_ns": 400000000}
+{"label": "chat-3", "role": "chat", "model": "qwen:14b", "event": "done", "ts": 1794318947.4120994}

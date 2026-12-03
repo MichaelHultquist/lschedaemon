@@ -1,0 +1,14 @@
+{
+ "base_url": "http://127.0.0.1:11435",
+ "num_ctx": 4096,
+ "duration_s": 900,
+ "agents": [
+  {"name": "assistant", "role": "assistant", "class": "interactive", "model": "qwen2.5:14b",
+   "every_s": 40, "num_predict": 120, "start_delay": 30},
+  {"name": "router", "role": "router", "class": "service", "model": "llama3.2:1b", "num_predict": 6},
+  {"name": "ingest", "role": "ingest", "class": "background", "model": "qwen2.5:7b",
+   "num_predict": 120, "max_backlog": 6},
+  {"name": "tagger", "role": "tagger", "class": "background", "model": "qwen2.5:7b", "num_predict": 24},
+  {"name": "reviewer", "role": "reviewer", "class": "background", "model": "qwen2.5:14b", "num_predict": 100}
+ ]
+}

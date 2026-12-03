@@ -1,0 +1,47 @@
+{
+ "base_url": "http://127.0.0.1:11435",
+ "num_ctx": 4096,
+ "duration_s": 0,
+ "agents": [
+  {
+   "name": "feeder",
+   "role": "feeder",
+   "every_s": 25
+  },
+  {
+   "name": "triage",
+   "role": "triage",
+   "class": "service",
+   "model": "llama3.2:1b",
+   "num_predict": 40
+  },
+  {
+   "name": "analyst",
+   "role": "analyst",
+   "class": "background",
+   "model": "qwen2.5:3b",
+   "num_predict": 300,
+   "every_s": 20,
+   "start_delay": 10
+  },
+  {
+   "name": "reviewer",
+   "role": "reviewer",
+   "class": "background",
+   "model": "qwen2.5:3b",
+   "num_predict": 300,
+   "every_s": 20,
+   "start_delay": 25
+  },
+  {
+   "name": "chat",
+   "role": "chat",
+   "class": "interactive",
+   "model": "qwen2.5:3b",
+   "num_predict": 120,
+   "every_s": 90,
+   "start_delay": 30,
+   "enabled": false
+  }
+ ]
+}
