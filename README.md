@@ -1,22 +1,132 @@
-# lschedaemon — a Slurm-style resource scheduler for local AI agents (validated proof of concept)
+# lschedaemon
 
-Pure Python 3 standard library, no dependencies. It tracks CPU, RAM and GPU
-memory on one machine, schedules agent "jobs" against them, enforces limits, and
-records everything in a tamper-evident log.
+**A scheduler for local AI agents that share one GPU.** It sits in front of [Ollama](https://ollama.com), decides which request runs
+and which model stays loaded, and keeps your chat from waiting minutes behind a batch job. Pure Python, no dependencies, Apache-2.0.
 
-## Install
+[![PyPI](https://img.shields.io/pypi/v/lschedaemon)](https://pypi.org/project/lschedaemon/)
+[![Python](https://img.shields.io/pypi/pyversions/lschedaemon)](https://pypi.org/project/lschedaemon/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-The project is called **lschedaemon** (the name `lsched` is used by another project). Until it is published on PyPI, `pip install .` from this folder (use a virtual environment) gives the
-`lschedaemon` command, and the commands in these docs (`lschedaemon run`, `lschedaemon report`, ...) use it. Without installing, run
-`python3 -m lsched <command>` from this folder: it is the same program. The Python module and its internal names (`lsched`, the `X-Lsched-*` request
-headers, `/lsched/health`, the `~/.lsched` folder) keep the short name on purpose, so nothing already set up has to change.
+```bash
+pip install lschedaemon
+```
 
-## Status
+## The problem
 
-Proof of concept, validated on two machines (a 16 GB Quadro RTX 5000 Max-Q and a 6 GB Quadro RTX 3000, both with Ollama): a day of
-tool-using agents, an 8-hour run (6,122 requests, no errors), a scripted failure drill (drain, `kill -9`, Ollama outage), and
-real-client protocol checks (`ollama` and `openai` Python packages). What was and was not validated, and what surprised us, is in
-`PRODUCTION.md`. It has not had an independent code review.
+Run one chat model and a few background agents (a summarizer, a tagger, a reviewer, a router) on a single GPU with Ollama and you meet the
+same failures. Ollama serves a loaded model one request at a time, and it will not load a second model while the first one is busy. So a chat
+question can sit behind a batch job for minutes, or never get a first token at all. Models evict each other without telling you. Nothing
+tells you why a request was slow.
+
+## What lschedaemon does
+
+It is a drop-in proxy: your agents and apps change **only their base URL** (`http://127.0.0.1:11435` instead of `:11434`).
+
+- **Priorities.** Every request has a class: `interactive` (a person is waiting), `service` (routers, short calls) or `background`
+  (batch work). Higher classes go first, and a background request is held back only for a bounded time, never starved.
+- **Memory accounting.** It knows how much VRAM each model really uses (it measures them with `lschedaemon calibrate`), which pairs of
+  models your Ollama will not keep loaded together, and plans around that instead of finding out by thrashing.
+- **No cut-off answers.** A request that is already streaming is never aborted.
+- **Fewer reloads.** A hold-down keeps the chat model loaded between questions, and preloading warms models at start-up.
+- **Operations.** Pause, resume and drain without a restart, a health endpoint (`/lsched/health`), Prometheus metrics, alert hooks,
+  a systemd unit, and a report that summarises a day of traffic (`lschedaemon report`).
+- **A tamper-evident audit log.** Every decision (admitted, waited, evicted, preempted) is recorded in a SQLite hash chain, so "why was
+  that slow?" has an answer, and `lschedaemon verify` finds edited or deleted rows.
+- **Jobs, too.** Besides the proxy, it can schedule whole processes Slurm-style: CPU, RAM and VRAM budgets, fair share, backfill,
+  preemption with checkpoints, wall-time, token and tool-call limits.
+
+## What it measured
+
+On a 16 GB laptop GPU (Quadro RTX 5000 Max-Q, Ollama, WSL2), chat on `qwen2.5:14b`, a router on `llama3.2:1b`, two batch agents on `qwen2.5:7b`,
+all started cold:
+
+| | Chat first answer | Router | Batch work done |
+|---|---|---|---|
+| Straight to Ollama (2 runs) | **no answer in 601 s** (the agents' timeout) | no answer for ~601 s | 156-159 calls |
+| Through lschedaemon (3 runs) | median 0.3 s, worst 10-16 s (the one cold load) | worst 1.7-10.8 s | 125-133 calls |
+
+The price is batch throughput (about 15-20% fewer batch calls here), because batch agents yield the card to the chat. That is the point
+of the tool. A five-agent workload with one chat user showed the same pattern: unmanaged Ollama answered the chat once in 15 minutes
+(first token after 890 s); through lschedaemon it answered 15 to 18 times. Also measured:
+
+- **8 hours on a 6 GB laptop GPU** (Quadro RTX 3000, `qwen2.5:3b` + `llama3.2:1b`, five scripted agents): 6,122 requests, 0 errors,
+  0 evictions, no waiting inside lschedaemon, first-token times flat hour by hour, audit chain intact.
+- **A failure drill on both machines:** drain with requests in flight, `kill -9` of the daemon, and a real Ollama outage. Everything
+  recovered and the audit chain stayed intact.
+- **Real clients:** the `ollama` and `openai` Python packages (streamed and not), `curl`, and Open WebUI v0.13.5.
+
+These are a few runs on two machines, not a benchmark: read them as the size of the effect. The full tables, the runs that did not
+go well, and what was **not** tested are in [`PRODUCTION.md`](PRODUCTION.md) and further down this page.
+
+## Quick start
+
+You need Python 3.10+, Ollama running, and the models you use already pulled.
+
+```bash
+pip install lschedaemon
+export LSCHED_HOME=~/.lsched          # where it keeps its state (set this in every terminal you use)
+lschedaemon init                      # detects your CPUs, RAM and NVIDIA GPUs
+lschedaemon calibrate --models qwen2.5:3b,llama3.2:1b --num-ctx 4096   # a few minutes; unloads your models
+lschedaemon run --ollama --proxy-port 11435                            # leave this running
+```
+
+Use the same `--num-ctx` your agents use. Then point a client at the proxy, and optionally say who it is:
+
+```bash
+curl -s localhost:11435/api/generate -H 'X-Lsched-Class: interactive' \
+  -d '{"model":"qwen2.5:3b","prompt":"hello","stream":false}' -D - | grep -i x-lsched
+```
+
+```python
+from ollama import Client            # pip install ollama
+Client(host="http://127.0.0.1:11435", headers={"X-Lsched-Class": "interactive"}).chat(
+    model="qwen2.5:3b", messages=[{"role": "user", "content": "hello"}])
+```
+
+The response carries `X-Lsched-Wait` (seconds spent waiting in lschedaemon) and `X-Lsched-Cold` (whether the model had to be loaded).
+Requests with no header get the proxy's default class (`service`); you can map clients to classes in a config file. See what is
+happening with `lschedaemon top`, `curl localhost:11435/lsched/status`, and `lschedaemon report`.
+
+For Open WebUI, set its **Ollama API** connection to `http://127.0.0.1:11435`. A step-by-step trial with ready-made agents is in
+[`examples/trial/README.md`](examples/trial/README.md); setup for a 6-8 GB card is there too.
+
+## How it works
+
+```
+ your agents / chat UI                 lschedaemon                              Ollama
+ ─────────────────────        ┌──────────────────────────────┐        ┌──────────────────┐
+  chat  (interactive) ───────▶│ proxy: queue by class        │        │ loaded models    │
+  router (service)    ───────▶│ ledger: VRAM per model,      │───────▶│ one request at a │
+  batch  (background) ───────▶│   conflicting pairs, holds   │        │ time per model   │
+                              │ audit log (SQLite hash chain)│◀───────│ /api/ps          │
+                              └──────────────────────────────┘        └──────────────────┘
+```
+
+The scheduling decision is a pure function of the resource ledger, so it is tested without a GPU: the test suite (335 tests) runs against
+a fake Ollama server.
+
+## Honest status
+
+A **validated proof of concept**, not a finished product.
+
+- **Tested on:** two NVIDIA laptops (16 GB and 6 GB), Ollama 0.40.x, Linux and WSL2.
+- **Not tested:** AMD or Apple GPUs, other Ollama versions, `OLLAMA_NUM_PARALLEL` above 1, runs of days, other model servers
+  (llama.cpp, vLLM and LM Studio have no adapter yet).
+- **Not built:** authentication or TLS on the proxy (it binds to `127.0.0.1`; do not expose it), and an independent code review. A large
+  part of the code was written with AI assistance and verified by tests and the hardware runs described here; see "How this was made" below.
+
+Bug reports with the output of `lschedaemon report` and `lschedaemon audit --last 100` are the most useful contribution.
+
+**More:** [`PRODUCTION.md`](PRODUCTION.md) (what is validated, what is not, operating it) ·
+[`TRIAL.md`](TRIAL.md) (run it on your own agents for a day) · [`WORKLOAD.md`](WORKLOAD.md) · [`CHANGELOG.md`](CHANGELOG.md)
+
+The project is called **lschedaemon** (the name `lsched` is used by another project). The command and the PyPI package are `lschedaemon`; the Python
+module is `lsched`, and `python3 -m lsched <command>` is the same program.
+
+
+---
+
+# Reference and measurements
 
 ## Dependencies
 
